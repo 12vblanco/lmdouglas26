@@ -14,8 +14,8 @@ export const heroSlides = [
     subtitle: "Chronicles of the Endless War - Book 3",
     description:
       "The city's in ruins, the royal household, pulled in all directions; Criterious tending to the people, Melane looking north, and Queen Velardis consumed by an obsession in the palace. As Xuren’s message echoes, a dark conflict unfolds.",
-    ctaText: "Pre-order Now",
-    ctaLink: "https://amzn.eu/d/0hmAX8Eg",
+    ctaText: "Buy it now",
+    ctaLink: "https://mybook.to/GharantiasFate",
     bgImage: "/images/book3-bg.jpg",
     overlayColor: "rgba(21, 21, 21, 0.2)",
     bookCover: "/images/book3-cover.png",
@@ -31,7 +31,7 @@ export const heroSlides = [
     description:
       "A prisoner with no memory. Davga’s dormant magic stirs with the arrival of a mysterious stranger. As past and power collide, one question remains: who is the real Davga Tranfe’er, and what destiny awaits him?",
     ctaText: "Buy it now",
-    ctaLink: "https://shorturl.at/anuOB",
+    ctaLink: "https://mybook.to/Davga",
     bgImage: "/images/book4-bg.jpg",
     overlayColor: "rgba(21, 21, 21, 0.2)",
     bookCover: "/images/book4-cover.png",
@@ -46,7 +46,7 @@ export const heroSlides = [
     description:
       "A war between gods is coming, and Gharantia stands in its path. As prophetic dreams and mysterious strangers signal the end of peace, Princess Melane and her guardian Criterious must uncover the truth before it’s too late.",
     ctaText: "Buy it now",
-    ctaLink: "https://mybook.to/LKYaLA",
+    ctaLink: "https://mybook.to/GharantiasGuardian",
     bgImage: "/images/book1-bg.jpg",
     overlayColor: "rgba(21, 21, 21,.3 )",
     bookCover: "/images/book1-cover.png",
@@ -61,7 +61,7 @@ export const heroSlides = [
     description:
       "Relationships fracture, new enemies rise, and the true cost of war is laid bare. But as their greatest adversary approaches, are Gharantia’s defenders ready to stand and fight?",
     ctaText: "Buy it now",
-    ctaLink: "https://mybook.to/bXI2",
+    ctaLink: "https://mybook.to/Gharantiasfury",
     bgImage: "/images/book2-bg.jpg",
     overlayColor: "rgba(21, 21, 21, 0.5)",
     bookCover: "/images/book2-cover.png",
@@ -77,7 +77,7 @@ export const chroniclesBooks = [
     flatCover: "/images/book4-flat.jpg",
     status: "available",
     ctaText: "Buy it now",
-    ctaLink: "https://shorturl.at/anuOB",
+    ctaLink: "https://mybook.to/Davga",
   },
   // {
   //   id: 1,
@@ -93,7 +93,7 @@ export const chroniclesBooks = [
     flatCover: "/images/book1-flat.jpg",
     status: "available",
     ctaText: "Buy it now",
-    ctaLink: "https://mybook.to/LKYaLA",
+    ctaLink: "https://mybook.to/GharantiasGuardian",
   },
   {
     id: 3,
@@ -101,16 +101,16 @@ export const chroniclesBooks = [
     flatCover: "/images/book2-flat.jpg",
     status: "available",
     ctaText: "Buy it now",
-    ctaLink: "https://mybook.to/bXI2",
+    ctaLink: "https://mybook.to/Gharantiasfury",
   },
 
   {
     id: 4,
     title: "GHARANTIA'S FATE \n Book 3",
     flatCover: "/images/book3-flat.jpg",
-    status: "pre-order",
-    ctaText: "Pre-order Now",
-    ctaLink: "https://amzn.eu/d/0hmAX8Eg",
+    status: "available",
+    ctaText: "Buy it now",
+    ctaLink: "https://mybook.to/GharantiasFate",
   },
   //   {
   //   id: 4,
@@ -118,7 +118,7 @@ export const chroniclesBooks = [
   //   subtitle: "Chronicles of the Endless War - Book 4",
   //   flatCover: "//imgs/book4-flat.jpg",
   //   status: "pre-order",
-  //   ctaText: "Pre-order Now",
+  //   ctaText: "Buy it now",
   //   ctaLink: "#"
   // }
 ];
