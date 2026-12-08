@@ -191,13 +191,13 @@ export const mapPoints = [
   },
   {
     id: 20,
-    title: "Kywren's",
+    title: "Kywren",
     description:
       "A long road from Sarfa to the Queen's side. But Kywren's new allegiance raises more questions than answers.",
     image: kywren,
     imageWebp: kywrenWebp,
     position: { top: "calc(56.9% - 4rem)", left: "calc(90% + 4rem)" },
-    type: "Duchy",
+    type: "",
   },
   {
     id: 8,
