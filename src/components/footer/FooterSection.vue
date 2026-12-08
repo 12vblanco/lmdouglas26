@@ -53,7 +53,7 @@
                 <ThreadsIcon href="https://www.threads.com/@l_m_douglas_author" />
                 <FooterTikTok href="https://www.tiktok.com/@lmdouglasauthor" />
                 <XIcon href="https://x.com/LMD_Author" />
-                <AmazonIcon href="https://www.amazon.com/stores/author/B0CM9TB5LH" />
+                <AmazonIcon :href="amazonAuthorUrl" />
               </div>
             </div>
           </div>
@@ -101,6 +101,23 @@ export default {
   computed: {
     currentYear() {
       return new Date().getFullYear();
+    },
+    // UK visitors go to amazon.co.uk, everyone else to amazon.com.
+    amazonAuthorUrl() {
+      const path = "/stores/author/B0CM9TB5LH";
+      let isUK = false;
+      try {
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+        isUK = ["Europe/London", "Europe/Belfast"].includes(tz);
+      } catch (e) {
+        isUK = false;
+      }
+      if (!isUK && typeof navigator !== "undefined") {
+        isUK = (navigator.languages || [navigator.language]).some((l) =>
+          /^en-GB$/i.test(l || "")
+        );
+      }
+      return `https://www.amazon.${isUK ? "co.uk" : "com"}${path}`;
     },
   },
 };

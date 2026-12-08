@@ -4,6 +4,8 @@ import pallemina from "../../assets/images/Pallemina_HR.jpg";
 import palleminaWebp from "../../assets/images/Pallemina_HR.webp";
 import queen from "../../assets/images/Queen-Velardis-and-Lord-Xuren.jpg";
 import queenWebp from "../../assets/images/Queen-Velardis-and-Lord-Xuren.webp";
+import kywren from "../../assets/images/Kywren_HR.jpg";
+import kywrenWebp from "../../assets/images/Kywren_HR.webp";
 
 // @/data/heroData.js
 export const heroSlides = [
@@ -185,6 +187,16 @@ export const mapPoints = [
       "A coastal duchy of Gharantia, wealthy through maritime trade and the realm’s largest exporter of salt. Its inland regions are fertile and tightly controlled, with ownership restricted to a small number of powerful families.",
     image: "",
     position: { top: "56.9%", left: "90%" },
+    type: "Duchy",
+  },
+  {
+    id: 20,
+    title: "Kywren's",
+    description:
+      "A long road from Sarfa to the Queen's side. But Kywren's new allegiance raises more questions than answers.",
+    image: kywren,
+    imageWebp: kywrenWebp,
+    position: { top: "calc(56.9% - 4rem)", left: "calc(90% + 4rem)" },
     type: "Duchy",
   },
   {

@@ -37,17 +37,19 @@
               left: point.position.left,
               zIndex: activePoint === point.id ? 10000 : 10
             }"
-            @mouseenter="activatePoint(point)"
+            @mouseenter="activatePoint(point, $event)"
             @mouseleave="deactivatePoint"
-            @click="activatePoint(point)"
+            @click="activatePoint(point, $event)"
           >
             <div class="point-circle"></div>
             
             <!-- Tooltip -->
             <div 
               v-if="activePoint === point.id" 
+              ref="tooltipEl"
               class="map-tooltip"
-              :style="getTooltipStyle(point.position)"
+              :class="{ placed: tooltipStyle.visibility === 'visible' }"
+              :style="tooltipStyle"
             >
               <div 
                 class="tooltip-content"
@@ -62,6 +64,7 @@
                     :src="pointImage(point)"
                     :alt="point.title"
                     class="tooltip-image"
+                    @load="positionTooltip"
                   />
                 </div>
                 
@@ -87,7 +90,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, nextTick, onMounted, onBeforeUnmount } from 'vue';
 import { mapPoints } from './heroData.js';
 import { supportsWebp } from '../../utils/webp.js';
 import mapBwJpg from '../../assets/images/map-bw.jpeg';
@@ -106,70 +109,87 @@ const mapImageSrcset = supportsWebp()
 const pointImage = (point) =>
   supportsWebp() && point.imageWebp ? point.imageWebp : point.image;
 
-const activatePoint = (point) => {
+const tooltipEl = ref(null);
+const activePointEl = ref(null);
+const HIDDEN = { top: '0px', left: '0px', visibility: 'hidden' };
+const tooltipStyle = ref({ ...HIDDEN });
+
+const activatePoint = (point, event) => {
+  if (activePoint.value === point.id) return;
   activePoint.value = point.id;
+  activePointEl.value = event?.currentTarget || null;
+  tooltipStyle.value = { ...HIDDEN };
+  nextTick(positionTooltip);
 };
 
 const deactivatePoint = () => {
   activePoint.value = null;
+  activePointEl.value = null;
 };
 
 const hasImage = (point) => {
   return !!(point.image && point.image.trim && point.image.trim());
 };
 
-const getTooltipStyle = (position) => {
-  const tooltipWidth = 380;
-  const tooltipHeight = 360;
-  const pointX = parseFloat(position.left);
-  const pointY = parseFloat(position.top);
-  
-  // Horizontal centering
-  let leftOffset = -tooltipWidth / 2;
-  
-  if (mapContainer.value) {
-    const containerWidth = mapContainer.value.clientWidth;
-    const pointXpx = (pointX / 100) * containerWidth;
-    const tooltipLeftPx = pointXpx + leftOffset;
-    const minLeftPx = 10;
-    const maxLeftPx = containerWidth - tooltipWidth - 10;
-    if (tooltipLeftPx < minLeftPx) {
-      leftOffset = minLeftPx - pointXpx;
-    } else if (tooltipLeftPx > maxLeftPx) {
-      leftOffset = maxLeftPx - pointXpx;
-    }
+// Place the tooltip so it is fully inside the visible screen (below the fixed navbar).
+// Tries below the dot, then above, then beside it; always clamped to the viewport.
+const positionTooltip = () => {
+  const el = Array.isArray(tooltipEl.value) ? tooltipEl.value[0] : tooltipEl.value;
+  const pointEl = activePointEl.value;
+  if (!el || !pointEl) return;
+
+  const margin = 12;
+  const gap = 14;
+  const vw = document.documentElement.clientWidth;
+  const vh = document.documentElement.clientHeight;
+  const navBottom = document.querySelector('.navbar')?.getBoundingClientRect().bottom || 0;
+  const minTop = Math.max(0, navBottom) + margin;
+  const maxBottom = vh - margin;
+
+  // offsetWidth/Height ignore the fade-in transform, so they give the real size.
+  const tw = el.offsetWidth;
+  const th = el.offsetHeight;
+  const pr = pointEl.getBoundingClientRect();
+  const cx = pr.left + pr.width / 2;
+  const cy = pr.top + pr.height / 2;
+
+  const clamp = (v, min, max) => Math.min(Math.max(v, min), Math.max(min, max));
+
+  let top;
+  let left;
+  if (pr.bottom + gap + th <= maxBottom) {
+    top = pr.bottom + gap;
+    left = clamp(cx - tw / 2, margin, vw - margin - tw);
+  } else if (pr.top - gap - th >= minTop) {
+    top = pr.top - gap - th;
+    left = clamp(cx - tw / 2, margin, vw - margin - tw);
   } else {
-    const minLeftPercent = 5;
-    const maxLeftPercent = 95;
-    const leftPercentAfterOffset = pointX + (leftOffset / (tooltipWidth / 100));
-    if (leftPercentAfterOffset < minLeftPercent) {
-      leftOffset = (minLeftPercent - pointX) * (tooltipWidth / 100);
-    } else if (leftPercentAfterOffset + (tooltipWidth / (mapContainer.value?.clientWidth || 1000) * 100) > maxLeftPercent) {
-      leftOffset = (maxLeftPercent - pointX) * (tooltipWidth / 100) - tooltipWidth;
-    }
+    top = clamp(cy - th / 2, minTop, maxBottom - th);
+    const rightSpace = vw - margin - (pr.right + gap);
+    left = rightSpace >= tw ? pr.right + gap : clamp(pr.left - gap - tw, margin, vw - margin - tw);
   }
-  
-  // Vertical positioning: above if pointY > 45%, else below
-  let topOffset;
-  const isAbove = pointY > 45;
-  if (isAbove) {
-    topOffset = -tooltipHeight - 20;
-  } else {
-    topOffset = 40;
-  }
-  
-  // Edge correction
-  if (isAbove && pointY < 12) {
-    topOffset = 40;
-  } else if (!isAbove && pointY > 85) {
-    topOffset = -tooltipHeight - 20;
-  }
-  
-  return {
-    top: `${topOffset}px`,
-    left: `${leftOffset}px`
+
+  // The tooltip is absolutely positioned inside the dot element.
+  tooltipStyle.value = {
+    top: `${top - pr.top}px`,
+    left: `${left - pr.left}px`,
+    visibility: 'visible',
   };
 };
+
+const onViewportChange = () => {
+  if (activePoint.value !== null) positionTooltip();
+};
+
+onMounted(() => {
+  window.addEventListener('scroll', onViewportChange, { passive: true });
+  window.addEventListener('resize', onViewportChange);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onViewportChange);
+  window.removeEventListener('resize', onViewportChange);
+});
 </script>
 
 <style scoped>
@@ -333,6 +353,9 @@ const getTooltipStyle = (position) => {
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
   border: 2px solid var(--gold-dark);
   z-index: 999999 !important;
+}
+
+.map-tooltip.placed {
   animation: fadeIn 0.3s ease;
 }
 
@@ -390,6 +413,7 @@ const getTooltipStyle = (position) => {
 .tooltip-image {
   width: 100%;
   height: auto;
+  max-height: max(140px, calc(100vh - 380px));
   display: block;
   object-fit: contain;
 }
