@@ -280,20 +280,20 @@ const handleCtaClick = (link, status) => {
 /* Center the CTA button */
 .book-cta {
   display: inline-flex;
-  width: 195px;
-  height: 54px;
+  width: 165px;
+  height: 44px;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
   white-space: nowrap;
   font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 1.125rem;
-  color: var(--gold-dark);
-  background: var(--black);
-  padding: 0.6rem 0.4rem;
+  font-weight: 650;
+  font-size: 1rem;
+  color: var(--black);
+  background: var(--white);
+  padding: 0.4rem 0.4rem;
   border-radius: 8px;
-  border: 1px solid var(--gold-dark);
+  border: 2px solid var(--black);
   transition: all 0.3s ease;
   margin: 0 auto;
   position: relative;
@@ -301,40 +301,20 @@ const handleCtaClick = (link, status) => {
   text-decoration: none;
 }
 
-.book-cta::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    135deg,
-    var(--gold-dark) 0%,
-    var(--gold-light) 100%
-  );
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  z-index: -1;
-  border-radius: 8px;
-}
-
-.book-cta:hover::before {
-  opacity: 0.15;
-}
-
 .book-cta:hover {
+  color: var(--gold-dark);
+  background: var(--black);
   transform: translateY(-2px);
-  box-shadow: 0px 10px 20px rgba(223, 172, 41, 0.3);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
 }
 
 /* For Coming Soon button (disabled state) */
 .book-cta.disabled {
   cursor: not-allowed;
-  opacity: 0.7;
-  background: var(--black);
-  color: var(--gold-dark);
-  border-color: var(--gold-dark);
+  opacity: 0.5;
+  background: var(--white);
+  color: var(--black);
+  border-color: var(--black);
 }
 
 .book-cta.disabled:hover {
@@ -342,12 +322,8 @@ const handleCtaClick = (link, status) => {
   box-shadow: none;
 }
 
-.book-cta.disabled:hover::before {
-  opacity: 0;
-}
-
 .cta-arrow {
-  font-size: 1.125rem;
+  font-size: 1rem;
   transition: transform 0.3s ease;
 }
 
@@ -395,9 +371,9 @@ const handleCtaClick = (link, status) => {
 
   .book-cta {
     font-size: 0.875rem;
-    padding: 0.625rem 1.25rem;
-    min-height: 50px;
-    width: 185px;
+    padding: 0.4rem 1rem;
+    height: 40px;
+    width: 150px;
   }
 }
 

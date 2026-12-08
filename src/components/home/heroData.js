@@ -71,14 +71,6 @@ export const heroSlides = [
 ];
 
 export const chroniclesBooks = [
-  {
-    id: 5,
-    title: "DAVGA \n An Endless War novella",
-    flatCover: "/images/book4-flat.jpg",
-    status: "available",
-    ctaText: "Buy it now",
-    ctaLink: "https://mybook.to/Davga",
-  },
   // {
   //   id: 1,
   //   title: "GHARANTIA'S SHADOW \n Novella 1",
@@ -111,6 +103,14 @@ export const chroniclesBooks = [
     status: "available",
     ctaText: "Buy it now",
     ctaLink: "https://mybook.to/GharantiasFate",
+  },
+  {
+    id: 5,
+    title: "DAVGA \n An Endless War novella",
+    flatCover: "/images/book4-flat.jpg",
+    status: "available",
+    ctaText: "Buy it now",
+    ctaLink: "https://mybook.to/Davga",
   },
   //   {
   //   id: 4,
